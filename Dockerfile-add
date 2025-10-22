@@ -1,0 +1,14 @@
+FROM golang:alpine AS builder
+
+ENV GOPROXY https://goproxy.cn,direct
+
+WORKDIR /bookstore
+COPY . .
+RUN go mod download
+
+WORKDIR /bookstore/rpc/add
+EXPOSE 8080
+
+
+CMD ["go", "run", "add.go", "-f", "etc/add.yaml"]
+

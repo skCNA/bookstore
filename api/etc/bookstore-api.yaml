@@ -1,0 +1,31 @@
+Name: bookstore-api
+Host: 0.0.0.0
+Port: 8888
+
+Add:
+  Etcd:
+    Hosts:
+      - 10.211.55.3:2379
+    Key: add.rpc
+Check:
+  Etcd:
+    Hosts:
+      - 10.211.55.3:2379
+    Key: check.rpc
+
+
+Log:
+  Level: error
+
+#Prometheus:
+#  Host: 0.0.0.0
+#  Port: 9091
+#  Path: /metrics
+
+Telemetry:
+  Name: "tmp.api.http"
+  Endpoint: "ap-beijing.apm.tencentcs.com:4319"
+  Sampler: 1.0
+  Batcher: otlphttp
+  OtlpHeaders:
+    Authorization: "WMsbcnmaYxjipXuyfsom"

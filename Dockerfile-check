@@ -1,0 +1,14 @@
+FROM golang:alpine AS builder
+
+ENV GOPROXY https://goproxy.cn,direct
+
+WORKDIR /bookstore
+COPY . .
+RUN go mod download
+
+WORKDIR /bookstore/rpc/check
+EXPOSE 8081
+
+
+CMD ["go", "run", "check.go", "-f", "etc/check.yaml"]
+

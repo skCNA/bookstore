@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: check
+  namespace: go-zero
+  labels:
+    app: check
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: check
+  template:
+    metadata:
+      labels:
+        app: check
+    spec:
+      containers:
+        - name: check
+          image: alansk/open-self:check-v3
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sh","-c","sleep 5"]
+          ports:
+            - containerPort: 8081
+              name: grpc
+            - containerPort: 9091
+              name: metrics
+#          readinessProbe:
+#            grpc:
+#              port: 8081
+#            initialDelaySeconds: 15
+#            periodSeconds: 20
+#          livenessProbe:
+#            grpc:
+#              port: 8081
+#            initialDelaySeconds: 60
+#            periodSeconds: 20
+
+          volumeMounts:
+            - name: timezone
+              mountPath: /etc/localtime
+      volumes:
+        - name: timezone
+          hostPath:
+            path: /usr/share/zoneinfo/Asia/Shanghai
+---
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    prometheus.io/port: "9091"
+    prometheus.io/scrape: "true"
+  name: check-svc
+  labels:
+    app: check
+  namespace: go-zero
+spec:
+  ports:
+    - port: 8081
+      name: grpc
+      targetPort: grpc
+    - port: 9091
+      name: metrics
+      targetPort: metrics
+  selector:
+    app: check

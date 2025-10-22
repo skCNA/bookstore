@@ -1,0 +1,12 @@
+FROM golang:alpine AS builder
+
+ENV GOPROXY https://goproxy.cn,direct
+
+WORKDIR /bookstore
+COPY . .
+RUN go mod download
+
+WORKDIR /bookstore/api
+EXPOSE 8888
+
+CMD ["go", "run", "bookstore.go", "-f", "etc/bookstore-api.yaml"]

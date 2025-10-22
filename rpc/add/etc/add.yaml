@@ -1,0 +1,27 @@
+Name: add.rpc
+ListenOn: 0.0.0.0:8080
+Etcd:
+  Hosts:
+  - 10.211.55.3:2379
+  Key: add.rpc
+
+DataSource: root:productionmysql@tcp(10.211.55.3:3306)/gozero
+# mysql链接地址，满足 $user:$password@tcp($ip:$port)/$db?$queries 格式即可
+Table: book
+Cache:
+  - Host: 10.211.55.3:6379
+
+health: true
+Mode: dev
+
+Log:
+  Level: error
+
+
+Telemetry:
+  Name: "tmp.add.rpc"
+  Endpoint: "ap-beijing.apm.tencentcs.com:4319"
+  Sampler: 1.0
+  Batcher: otlpgrpc
+  OtlpHeaders:
+    Authorization: "WMsbcnmaYxjipXuyfsom"

@@ -1,0 +1,41 @@
+Name: check.rpc
+ListenOn: 0.0.0.0:8081
+Etcd:
+  Hosts:
+  - 10.211.55.3:2379
+  Key: check.rpc
+
+
+DataSource: root:productionmysql@tcp(10.211.55.3:3306)/gozero
+# mysql链接地址，满足 $user:$password@tcp($ip:$port)/$db?$queries 格式即可
+Table: book
+Cache:
+  - Host: 10.211.55.3:6379
+
+health: true
+Mode: dev
+
+Log:
+  Level: error
+
+
+# 开启统计中间件
+#Middlewares:
+#  Stat: true
+#  Prometheus: true
+#  Breaker: true
+#  Trace: true
+
+#Prometheus:
+#  Host: 0.0.0.0
+#  Port: 9091
+#  Path: /metrics
+
+
+Telemetry:
+  Name: "tmp.check.rpc"
+  Endpoint: "ap-beijing.apm.tencentcs.com:4317"
+  Sampler: 1.0
+  Batcher: otlpgrpc
+  OtlpHeaders:
+    Authorization: "WMsbcnmaYxjipXuyfsom"
